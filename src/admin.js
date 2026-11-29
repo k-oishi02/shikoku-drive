@@ -21,7 +21,7 @@ import {
   readTripBasics, readDaySettings, openTripEditor, syncEditorInputs,
   hasUnsavedChanges, updateSaveStatus, confirmEditorLeave, startEditorSession,
   handleEditorInput, closeEditingDialog, handleEditorUnload,
-  renderTripAudit, renderPlanningCockpit
+  renderTripAudit, renderPlanningCockpit, hideEditorErrors, showEditorErrors
 } from './admin-view-editor.js';
 import { initCandidateShelf, renderCandidateList } from './admin-candidate-ui.js';
 import { initDayPlannerUI, previewCardReorder, openMoveDayDialog, openCascadeAdjustDialog } from './admin-day-planner-ui.js';
@@ -84,20 +84,21 @@ const callbacks = {
   hasUnsavedChanges: () => hasUnsavedChanges(adminStore, editorSession),
   syncEditorInputs: () => syncEditorInputs(adminStore),
   updateSaveStatus: () => updateSaveStatus(adminStore, editorSession),
+  startEditorSession: (s, v) => startEditorSession(adminStore, editorSession, s, v),
+  hideEditorErrors,
+  showEditorErrors,
   renderEditor: () => renderEditor(adminStore, editorSession, callbacks),
   renderEditorCards: () => renderEditorCards(adminStore, callbacks),
   renderDaySelect: () => renderDaySelect(adminStore),
   renderCandidateList: () => renderCandidateList(adminStore, callbacks),
   renderTripLibrary: () => renderTripLibrary({
-    store: adminStore,
-    onOpenEditor: id => openTripEditor(adminStore, editorSession, callbacks, id),
-    onOpenDistribution: id => openDistribution(adminStore, id, showView),
-    duplicateTrip: id => duplicateTrip({ store: adminStore, tripId: id, confirmEditorLeave: callbacks.confirmEditorLeave, renderEditor: callbacks.renderEditor, showView, startEditorSession: (s, v) => startEditorSession(adminStore, editorSession, s, v) }),
-    toggleTripArchive: id => toggleTripArchive({ db, store: adminStore, session: editorSession, tripId: id, hasUnsavedChanges: callbacks.hasUnsavedChanges, updateSaveStatus: callbacks.updateSaveStatus, renderEditor: callbacks.renderEditor, startEditorSession: (s, v) => startEditorSession(adminStore, editorSession, s, v), renderTripLibrary: () => callbacks.renderTripLibrary() }),
+    store: adminStore, onOpenEditor: id => openTripEditor(adminStore, editorSession, callbacks, id), onOpenDistribution: id => openDistribution(adminStore, id, showView),
+    duplicateTrip: id => duplicateTrip({ store: adminStore, tripId: id, confirmEditorLeave: callbacks.confirmEditorLeave, renderEditor: callbacks.renderEditor, showView, startEditorSession: callbacks.startEditorSession }),
+    toggleTripArchive: id => toggleTripArchive({ db, store: adminStore, session: editorSession, tripId: id, hasUnsavedChanges: callbacks.hasUnsavedChanges, updateSaveStatus: callbacks.updateSaveStatus, renderEditor: callbacks.renderEditor, startEditorSession: callbacks.startEditorSession, renderTripLibrary: () => callbacks.renderTripLibrary() }),
     deleteTrip: id => deleteTrip({ db, store: adminStore, session: editorSession, tripId: id, updateSaveStatus: callbacks.updateSaveStatus, renderTripLibrary: () => callbacks.renderTripLibrary(), populateTripSelects: callbacks.populateTripSelects }),
     downloadDraftRecovery: id => downloadDraftRecovery(adminStore, id)
   }),
-  renderTripAudit: () => renderTripAudit(adminStore),
+  renderTripAudit: r => renderTripAudit(adminStore, r),
   refreshAdminDiscussionRooms: () => refreshAdminDiscussionRooms(),
   previewCardReorder: (from, to, opt) => previewCardReorder(adminStore, from, to, opt),
   openMoveDayDialog: idx => openMoveDayDialog(adminStore, idx),

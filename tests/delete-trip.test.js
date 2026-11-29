@@ -1,9 +1,25 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { registerHooks } from 'node:module';
 
 import { deleteTripRecord } from '../src/admin-trip-store.js';
 import { renderTripLibrary } from '../src/admin-view-overview.js';
 import { createAdminStore } from '../src/admin-store.js';
+import { createEditorSession } from '../src/admin-save-state.js';
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('https://')) {
+      return {
+        shortCircuit: true,
+        url: 'data:text/javascript,export const collection=()=>{};export const doc=()=>{};export const getDoc=()=>{};export const getDocs=()=>{};export const limit=()=>{};export const query=()=>{};export const runTransaction=()=>{};export const serverTimestamp=()=>{};export const writeBatch=()=>{};'
+      };
+    }
+    return nextResolve(specifier, context);
+  }
+});
+
+const { importTripFile } = await import('../src/admin-trip-service.js');
 
 function createFakeDb({ adminTrips = [], publishedTrips = [], adminDistributions = [], histories = {}, denyHistories = false } = {}) {
   const store = new Map();
@@ -228,6 +244,56 @@ describe('Trip Deletion (deleteTripRecord & Overview UI)', () => {
       });
       const editorBtns = collectButtons(listEl);
       assert.equal(editorBtns.some(b => b.textContent === '🗑 しおりを完全削除'), false, 'editor must not see delete button');
+    } finally {
+      globalThis.document = prevDoc;
+    }
+  });
+
+  it('importTripFile opens editorSession when called with startEditorSession or session fallback', async () => {
+    const prevDoc = globalThis.document;
+    const toast = { textContent: '', dataset: {} };
+    const importInput = { value: 'dummy' };
+    globalThis.document = {
+      getElementById: id => (id === 'toast' ? toast : id === 'import-trip-file' ? importInput : null),
+      querySelectorAll: () => []
+    };
+    const sampleJson = JSON.stringify({
+      schemaVersion: 2,
+      tripId: '20261130',
+      title: 'テストドライブ',
+      days: { day1: [{ time: '09:00 - 10:00', badge: 'SPOT', title: '出発', desc: '説明', cardId: 'day1-01-start' }] }
+    });
+    const fakeFile = { text: async () => sampleJson };
+
+    try {
+      // Case A: startEditorSession callback provided (as in admin.js callbacks)
+      const storeA = createAdminStore();
+      const sessionA = createEditorSession();
+      assert.equal(sessionA.isOpenSession(), false);
+      await importTripFile({
+        file: fakeFile,
+        store: storeA,
+        session: sessionA,
+        startEditorSession: (saved, ver) => sessionA.open({
+          trip: storeA.getState().activeTrip,
+          planning: storeA.getState().activePlanning,
+          version: ver,
+          saved
+        })
+      });
+      assert.equal(sessionA.isOpenSession(), true);
+      assert.doesNotThrow(() => sessionA.beginSave(storeA.getState().activeTrip, storeA.getState().activePlanning));
+
+      // Case B: fallback when startEditorSession callback is omitted
+      const storeB = createAdminStore();
+      const sessionB = createEditorSession();
+      await importTripFile({
+        file: fakeFile,
+        store: storeB,
+        session: sessionB
+      });
+      assert.equal(sessionB.isOpenSession(), true);
+      assert.doesNotThrow(() => sessionB.beginSave(storeB.getState().activeTrip, storeB.getState().activePlanning));
     } finally {
       globalThis.document = prevDoc;
     }

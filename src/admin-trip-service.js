@@ -115,6 +115,7 @@ export async function persistTrip({ db, store, session, publish = false, hideEdi
   const button = publish ? $('publish-trip') : $('save-draft');
   let ticket;
   try {
+    if (typeof session.isOpenSession === 'function' && !session.isOpenSession()) session.open({ trip: state.activeTrip, planning: state.activePlanning, version: state.trips.get(state.activeTrip?.tripId)?.version ?? null, saved: false });
     ticket = session.beginSave(state.activeTrip, state.activePlanning);
     store.setState({ tripWriteBusy: true });
     if (typeof hideEditorErrors === 'function') hideEditorErrors();
@@ -285,6 +286,8 @@ export async function importTripFile({ file, store, session, confirmEditorLeave,
     if (typeof showView === 'function') showView('editor');
     if (typeof startEditorSession === 'function') {
       startEditorSession(false, state.trips.get(trip.tripId)?.version ?? null);
+    } else if (typeof session?.open === 'function') {
+      session.open({ trip, planning, version: state.trips.get(trip.tripId)?.version ?? null, saved: false });
     }
     showToast('JSONを読み込みました。「🚀 参加者へ公開」または「💾 下書き保存」を押してください。');
   } catch (error) {
