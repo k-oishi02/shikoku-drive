@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "tripId": "20261130",
+  "title": "MMC卒業ドライブ",
+  "subtitle": "ゴーカート＆宇都宮餃子・竹林を巡るサークル卒業ドライブ！",
+  "catchphrase": "松戸発2台13名！フェスティカサーキット栃木・宇都宮餃子＆イチョウ並木・若山農場へ！",
+  "startDate": "2026-11-30",
+  "endDate": "2026-11-30",
+  "archived": false,
+  "theme": {
+    "mode": "auto",
+    "accent": "#2d6a4f"
+  },
+  "features": {
+    "nowMode": true,
+    "expenses": true,
+    "notifications": true
+  },
+  "dayLabels": {
+    "day1": "11/30 (月) フェスティカサーキット栃木・宇都宮餃子＆イチョウ・若山農場"
+  },
+  "daySettings": {
+    "day1": {
+      "departureTime": "07:30",
+      "note": "朝07:30ニッポンレンタカー松戸駅前（兎に角の前）を2台で出発。スケジュールは目安（当日変更の可能性大）・運転疲れたらすぐ交代！"
+    }
+  },
+  "days": {
+    "day1": [
+      {
+        "time": "07:15 - 07:30",
+        "badge": "レンタカー / 出発",
+        "title": "松戸（ニッポンレンタカー松戸駅前）",
+        "desc": "兎に角の前（ニッポンレンタカー松戸駅前）集合・手続きをして07:30出発！【行き配車】①号車(6名): ゆいか・さや・まな・たから・せつ・ひろなが ／ ②号車(7名): ほのか・あい・おち・はっとり・しょうた・ちくちく・そうへい。運転疲れたらすぐ交代！",
+        "mapQuery": "ニッポンレンタカー 松戸駅前営業所",
+        "cardId": "day1-01-departure-matsudo",
+        "expenseShortcut": true,
+        "reservation": {
+          "name": "ニッポンレンタカー松戸駅前（兎に角の前）",
+          "note": "行き①: ゆいか・さや・まな・たから・せつ・ひろなが / ②: ほのか・あい・おち・はっとり・しょうた・ちくちく・そうへい"
+        },
+        "constraints": {
+          "departureBy": "07:30"
+        }
+      },
+      {
+        "time": "10:00 - 11:30",
+        "badge": "ゴーカート / サーキット",
+        "title": "フェスティカサーキット栃木",
+        "desc": "本格サーキットでゴーカート！【服装】長袖長ズボン必須・汚れてもいい服◎・スニーカー推奨（厚底OK／着替える場所あり）。マフラーや装飾品は外し長髪は束ねる。【次区間の配車】①ほの・さや・はっとり・せつ・ちくちく・そうへい ／ ②あい・ゆいか・おち・まな・たから・しょうた・ひろなが",
+        "official": "https://festika-tochigi.com/",
+        "officialLabel": "サーキット公式",
+        "mapQuery": "フェスティカサーキット栃木",
+        "cardId": "day1-02-festika-tochigi",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 150,
+        "constraints": {
+          "opensAt": "09:00",
+          "closesAt": "17:00"
+        },
+        "routeHint": "外環道（松戸IC）→ 川口JCT → 東北道（栃木IC）経由",
+        "waypoints": "松戸IC|栃木IC"
+      },
+      {
+        "time": "12:30 - 14:15",
+        "badge": "昼食 / 餃子・神社",
+        "title": "宇都宮（餃子通り・二荒山神社）",
+        "desc": "本場の宇都宮餃子ランチ＆散策！餃子通り（月曜はみんみん本店・正嗣本店・悟空すべて営業予定、大人数なら二荒山神社近くの「来らっせ」も便利）。食後は宇都宮二荒山神社を参拝し、名物「餃子みくじ」で運試し！",
+        "official": "https://www.gyozakai.com/",
+        "officialLabel": "宇都宮餃子会",
+        "mapQuery": "宇都宮 餃子通り",
+        "cardId": "day1-03-utsunomiya-gyoza",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 60,
+        "routeHint": "フェスティカサーキット栃木から宇都宮中心部へ車で約50〜60分（周辺コインP利用）"
+      },
+      {
+        "time": "14:30 - 15:10",
+        "badge": "紅葉 / イチョウ並木",
+        "title": "宇都宮駅東公園（イチョウ並木）",
+        "desc": "約170m続く黄金色のイチョウ並木＆落ち葉の絨毯で記念撮影（多分ギリ見頃）！園内にはポケモンマンホール「ポケふた（エレブー＆ホシガリス）」もあり。※専用駐車場がないため近隣コインPを利用（商業施設への無断駐車はNG）。",
+        "official": "https://www.utsunomiya-cvb.org/",
+        "officialLabel": "宇都宮観光案内",
+        "mapQuery": "宇都宮駅東公園",
+        "cardId": "day1-04-utsunomiya-higashipark",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 15,
+        "routeHint": "二荒山神社・餃子通り周辺から東へ車で約10〜15分（近隣コインP利用）"
+      },
+      {
+        "time": "15:30 - 16:30",
+        "badge": "竹林 / 絶景散策",
+        "title": "若竹の杜 若山農場",
+        "desc": "映画やCMロケ地で有名な広大な竹林を散策！平日営業9:00〜17:00（最終受付16:30・日没16:28頃）のため15:30到着で夕暮れの竹林を満喫して16:30出発！【帰り配車】①あい・さや・はっとり・せつ・たから・ちくちく・そうへい ／ ②ゆいか・ほのか・まな・おち・ひろなが・しょうた",
+        "official": "https://www.wakayamafarm.com/",
+        "officialLabel": "若山農場公式",
+        "mapQuery": "若竹の杜 若山農場",
+        "cardId": "day1-05-wakayama-farm",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 20,
+        "constraints": {
+          "opensAt": "09:00",
+          "closesAt": "17:00",
+          "lastEntryAt": "16:30"
+        },
+        "routeHint": "宇都宮駅東公園から日光街道（国道119号）経由で北西へ車で約20分（無料駐車場あり）"
+      },
+      {
+        "time": "19:00 - 19:20",
+        "badge": "給油 / レンタカー返却",
+        "title": "松戸（ニッポンレンタカー松戸駅前）",
+        "desc": "16:30に宇都宮を出発し、東北道・外環道経由で19:00松戸到着（約2時間30分・運転疲れたらすぐ交代！）。近隣GSで満タン給油してニッポンレンタカー松戸駅前（兎に角の前）へ2台返却。MMC卒業ドライブお疲れ様でした！",
+        "mapQuery": "ニッポンレンタカー 松戸駅前営業所",
+        "cardId": "day1-06-return-matsudo",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 150,
+        "reservation": {
+          "name": "ニッポンレンタカー松戸駅前（兎に角の前）",
+          "note": "帰り①: あい・さや・はっとり・せつ・たから・ちくちく・そうへい / ②: ゆいか・ほのか・まな・おち・ひろなが・しょうた"
+        },
+        "routeHint": "宇都宮IC → 東北道上り → 川口JCT → 外環道（松戸IC）"
+      }
+    ]
+  },
+  "weatherLocations": {
+    "tochigi": {
+      "label": "栃木",
+      "lat": 36.3824,
+      "lon": 139.7336,
+      "tripDate": "2026-11-30",
+      "link": "https://weathernews.jp/onebox/tenki/tochigi/09203/"
+    },
+    "utsunomiya": {
+      "label": "宇都宮",
+      "lat": 36.5551,
+      "lon": 139.8828,
+      "tripDate": "2026-11-30",
+      "link": "https://weathernews.jp/onebox/tenki/tochigi/09201/"
+    }
+  },
+  "checklist": [
+    {
+      "category": "DRIVE",
+      "items": [
+        { "name": "運転免許証（運転交代メンバー全員）" },
+        { "name": "ETCカード（2台分）" },
+        { "name": "車載充電器・スマホホルダー" },
+        { "name": "眠気覚まし・ドリンク（運転疲れたらすぐ交代！）" }
+      ]
+    },
+    {
+      "category": "TRAVEL",
+      "items": [
+        { "name": "長袖・長ズボン（カート走行必須・汚れてもいい服◎）" },
+        { "name": "スニーカー（カート走行用・厚底OK）" },
+        { "name": "着替え（サーキットに着替える場所あり）" },
+        { "name": "脱ぎ着しやすい防寒着（朝1℃前後・日中との寒暖差15℃対策）" },
+        { "name": "現金・小銭（コインパーキング・餃子・餃子みくじ用）" }
+      ]
+    }
+  ]
+}
