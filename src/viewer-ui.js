@@ -217,7 +217,7 @@ export function buildShioriUI(data) {
       const cardTitle = String(card?.title || '');
       const cardDesc = String(card?.desc || '').trim();
       const descHtml = cardDesc ? `<div class="j-card-desc">${escapeHtml(cardDesc)}</div>` : '';
-      const mapFields = (typeof window !== 'undefined' && window.shioriMapFields) ? window.shioriMapFields(card) : { mapQuery: '', mapUrl: '' };
+      const mapFields = (typeof window !== 'undefined' && window.shioriMapFields) ? window.shioriMapFields(card) : { mapQuery: String(card?.mapQuery || '').trim(), mapUrl: safeExternalUrl(card?.mapUrl) };
       const mapQuery = mapFields.mapQuery, mapSharedUrl = mapFields.mapUrl;
       const travelMin = Math.max(0, Math.round(Number(card.travelMinutesFromPrevious) || 0));
       const sMatch = String(card.time || '').match(/^(\d{2}):(\d{2})/);
@@ -247,10 +247,11 @@ export function buildShioriUI(data) {
       if (routeLink) {
         linksHtml += renderActionLink(routeLink.url, routeLink.label, { primary: true, visibleLabel: 'ルート', ariaLabel: `${cardTitle || '目的地'}までのルートを開く` });
       } else if (mapQuery || mapSharedUrl) {
-        const defMapUrl = (typeof window !== 'undefined' && window.shioriMapHref) ? window.shioriMapHref(card) : '';
+        const fallbackSearch = mapQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}` : '';
+        const defMapUrl = (typeof window !== 'undefined' && window.shioriMapHref) ? (window.shioriMapHref(card) || fallbackSearch) : fallbackSearch;
         const wpUrl = mapQuery && waypoints ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}&waypoints=${encodeURIComponent(waypoints)}&travelmode=driving` : defMapUrl;
         const prefMapUrl = (typeof window !== 'undefined' && window.shioriPreferredMapUrl) ? window.shioriPreferredMapUrl(mapQuery, wpUrl) : wpUrl;
-        linksHtml += renderActionLink(mapSharedUrl || prefMapUrl, '地図', { primary: true, visibleLabel: '地図', ariaLabel: `${cardTitle || '目的地'}を地図で開く` });
+        linksHtml += renderActionLink(safeExternalUrl(mapSharedUrl) || safeExternalUrl(prefMapUrl) || safeExternalUrl(wpUrl) || defMapUrl, '地図', { primary: true, visibleLabel: '地図', ariaLabel: `${cardTitle || '目的地'}を地図で開く` });
       }
       if (card.tabelog && safeExternalUrl(card.tabelog)) linksHtml += renderActionLink(card.tabelog, '食べログ', { visibleLabel: '食べログ', className: 'app-accent', ariaLabel: '食べログを開く' });
       if (card.jalan && safeExternalUrl(card.jalan)) linksHtml += renderActionLink(card.jalan, 'じゃらん', { visibleLabel: 'じゃらん', className: 'app-accent', ariaLabel: 'じゃらんを開く', appUrl: mobileAppLaunchUrl(card.jalan, MOBILE_APP_TARGETS.jalan), sameContext: true });

@@ -474,7 +474,7 @@ export function preferredMapUrl(query, fallbackUrl = '') {
   const isDrivingRoute = /\/maps\/dir\//.test(String(fallbackUrl));
   if (preference === 'yahoo' || preference === 'waze') {
     const targets = buildNavigationTargets({ mapQuery: query });
-    return targets[preference]?.appUrl || targets[preference]?.url || fallbackUrl;
+    return targets[preference]?.url || fallbackUrl;
   }
   return preference === 'apple' && query
     ? isDrivingRoute

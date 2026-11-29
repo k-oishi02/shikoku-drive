@@ -866,7 +866,7 @@
             if (!row) {
                 row = document.createElement('div');
                 row.className = 'j-btn-row';
-                card.appendChild(row);
+                (card.querySelector('.j-card-summary') || card).appendChild(row);
             }
             row.appendChild(button);
         });

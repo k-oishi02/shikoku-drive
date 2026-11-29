@@ -172,4 +172,38 @@ describe('SHIORI Atmosphere & Typography Cards Experience', () => {
     assert.match(css, /\.j-nav-sticky[\s\S]*?margin-left:\s*-20px\s*!important/, 'Sticky nav bar must extend full bleed to edges');
     assert.match(css, /\.j-nav-sticky[\s\S]*?padding:\s*12px 20px\s*!important/, 'Sticky nav bar must provide generous vertical breathing room');
   });
+
+  it('always renders primary 地図 button in .j-card-summary even when preferredMapUrl returns non-https scheme or window helpers are absent', () => {
+    const { doc, elementsById } = createViewerMiniDom();
+    const prevDoc = globalThis.document;
+    const prevWin = globalThis.window;
+    globalThis.document = doc;
+    try {
+      const tripWithMapQuery = {
+        title: 'マップ回帰テスト',
+        startDate: '2026-11-30',
+        endDate: '2026-11-30',
+        dayLabels: { day1: 'テスト' },
+        days: {
+          day1: [
+            { cardId: 'c1', time: '07:15 - 07:30', title: '松戸駅', badge: '出発', desc: '集合', mapQuery: 'ニッポンレンタカー 松戸駅前営業所' }
+          ]
+        }
+      };
+
+      globalThis.window = { shioriPreferredMapUrl: () => 'yjcarnavi://' };
+      buildShioriUI(tripWithMapQuery);
+      const htmlWithCustomScheme = elementsById.get('day-panels-container').innerHTML;
+      assert.match(htmlWithCustomScheme, /<div class="j-card-summary">[\s\S]*?<div class="j-btn-row"><a href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=[^"]+"[^>]*class="j-btn primary"[^>]*><span class="j-btn-label">地図<\/span>/, 'Must still render primary 地図 link when shioriPreferredMapUrl returns custom scheme');
+
+      delete globalThis.window;
+      buildShioriUI(tripWithMapQuery);
+      const htmlWithoutWindow = elementsById.get('day-panels-container').innerHTML;
+      assert.match(htmlWithoutWindow, /<div class="j-card-summary">[\s\S]*?<div class="j-btn-row"><a href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=[^"]+"[^>]*class="j-btn primary"[^>]*><span class="j-btn-label">地図<\/span>/, 'Must render primary 地図 link even without window map helpers');
+    } finally {
+      globalThis.document = prevDoc;
+      if (prevWin === undefined) delete globalThis.window;
+      else globalThis.window = prevWin;
+    }
+  });
 });
