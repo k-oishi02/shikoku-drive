@@ -58,7 +58,7 @@
           "opensAt": "09:00",
           "closesAt": "17:00"
         },
-        "routeHint": "外環道（松戸IC）→ 川口JCT → 東北道（栃木IC）経由",
+        "routeHint": "外環道（松戸IC）→ 川口JCT → 東北道（途中休憩：羽生PA下り『鬼平江戸処』または佐野SA下り）→ 栃木IC",
         "waypoints": "松戸IC|栃木IC"
       },
       {
@@ -72,7 +72,7 @@
         "cardId": "day1-03-utsunomiya-gyoza",
         "expenseShortcut": true,
         "travelMinutesFromPrevious": 60,
-        "routeHint": "フェスティカサーキット栃木から宇都宮中心部へ車で約50〜60分（周辺コインP利用）"
+        "routeHint": "サーキットから宇都宮中心部へ約50〜60分（途中立ち寄り候補：『道の駅 みぶ』とちあいかソフト／周辺コインP利用）"
       },
       {
         "time": "14:30 - 15:10",
@@ -85,7 +85,7 @@
         "cardId": "day1-04-utsunomiya-higashipark",
         "expenseShortcut": true,
         "travelMinutesFromPrevious": 15,
-        "routeHint": "二荒山神社・餃子通り周辺から東へ車で約10〜15分（近隣コインP利用）"
+        "routeHint": "二荒山神社から東へ車10〜15分（※専用Pなし。車2台で停めやすい見頃紅葉なら西へ車8分の『栃木県中央公園』無料大Pも◎）"
       },
       {
         "time": "15:30 - 16:30",
@@ -103,7 +103,7 @@
           "closesAt": "17:00",
           "lastEntryAt": "16:30"
         },
-        "routeHint": "宇都宮駅東公園から日光街道（国道119号）経由で北西へ車で約20分（無料駐車場あり）"
+        "routeHint": "日光街道（国道119号）経由で北西へ車約20分（無料Pあり／さらに車10分で地下神殿『大谷資料館』へも寄り道可）"
       },
       {
         "time": "19:00 - 19:20",
@@ -118,7 +118,7 @@
           "name": "ニッポンレンタカー松戸駅前（兎に角の前）",
           "note": "帰り①: あい・さや・はっとり・せつ・たから・ちくちく・そうへい / ②: ゆいか・ほのか・まな・おち・ひろなが・しょうた"
         },
-        "routeHint": "宇都宮IC → 東北道上り → 川口JCT → 外環道（松戸IC）"
+        "routeHint": "宇都宮IC → 東北道上り（途中休憩・交代：東北道最大級『Pasar蓮田 上り』）→ 川口JCT → 外環道（松戸IC）"
       }
     ]
   },
@@ -158,5 +158,89 @@
         { "name": "現金・小銭（コインパーキング・餃子・餃子みくじ用）" }
       ]
     }
-  ]
+  ],
+  "planning": {
+    "schemaVersion": 3,
+    "notes": "松戸⇔栃木（フェスティカサーキット）⇔宇都宮（餃子・紅葉・若山農場）の道中で立ち寄れるSA/PA・道の駅・駐車場対策＆代替スポット候補一覧です。",
+    "candidates": [
+      {
+        "id": "cand-01-hanyu-pa",
+        "title": "羽生PA（下り）・鬼平江戸処（行き休憩・運転交代）",
+        "category": "transport",
+        "priority": "normal",
+        "durationMinutes": 25,
+        "status": "draft",
+        "mapQuery": "羽生パーキングエリア 下り",
+        "official": "https://www.driveplaza.com/sapa/1040/1040041/1/",
+        "officialLabel": "ドラぷら公式",
+        "routeHint": "外環道〜川口JCTから東北道下りに入って約30分（松戸から約55分）",
+        "notes": "江戸の町並みを再現した東北道下りの名物PA。松戸→栃木の中間地点で、2台の合流・トイレ休憩・最初の運転交代に最適！（※もう25分先の『佐野SA下り』もリニューアル済みでスタバ・展望広場あり）"
+      },
+      {
+        "id": "cand-02-michinoeki-mibu",
+        "title": "道の駅 みぶ（みぶハイウェーパーク）",
+        "category": "gourmet",
+        "priority": "normal",
+        "durationMinutes": 30,
+        "status": "draft",
+        "mapQuery": "道の駅 みぶ",
+        "official": "https://michinoeki-mibu.jp/",
+        "officialLabel": "道の駅みぶ公式",
+        "routeHint": "フェスティカサーキット栃木から宇都宮市街へ向かう途中（車で約20〜25分・壬生PA直結）",
+        "notes": "サーキット（11:30終了）から宇都宮へ向かう道中にある日本最大級の道の駅。広大な無料駐車場で2台でも合流しやすく、栃木名物「とちあいかソフト」やシルバニア森のキッチンなど寄り道にぴったり。"
+      },
+      {
+        "id": "cand-03-kirasse-gyoza",
+        "title": "来らっせ 本店（MEGAドン・キホーテB1F・5大名店食べ比べ）",
+        "category": "gourmet",
+        "priority": "high",
+        "durationMinutes": 75,
+        "status": "draft",
+        "mapQuery": "来らっせ 本店 宇都宮",
+        "official": "https://www.gyozakai.com/kirasse/",
+        "officialLabel": "来らっせ公式",
+        "routeHint": "宇都宮二荒山神社のすぐ目の前（徒歩1分）・餃子通りからも徒歩3分",
+        "notes": "13名の大所帯で餃子通りの路面店に入りきらないときの救世主！常設店舗ゾーン（11/30月曜営業）では「みんみん・めんめん・香蘭・龍門・さつき」の5大名店を同じテーブルで一気食べ比べ可能。"
+      },
+      {
+        "id": "cand-04-tochigi-central-park",
+        "title": "栃木県中央公園（メタセコイア並木＆無料大駐車場）",
+        "category": "sightseeing",
+        "priority": "high",
+        "durationMinutes": 40,
+        "status": "draft",
+        "mapQuery": "栃木県中央公園 宇都宮",
+        "official": "https://t-chuokoen.jp/",
+        "officialLabel": "公園公式",
+        "routeHint": "二荒山神社から若山農場へ向かう西側ルート沿い（車で約8分・無料駐車場約150台）",
+        "notes": "【11/30まさにメタセコイア紅葉ピーク！】宇都宮駅東公園は専用駐車場がなくイチョウが終盤のため、車2台で停めにくい場合の最強代替スポット。昭和大池に映るレンガ色のメタセコイア並木と日本庭園のモミジが見頃！"
+      },
+      {
+        "id": "cand-05-oya-history-museum",
+        "title": "大谷資料館（巨大地下神殿・採掘場跡）",
+        "category": "sightseeing",
+        "priority": "high",
+        "durationMinutes": 50,
+        "status": "draft",
+        "mapQuery": "大谷資料館",
+        "official": "https://www.oya909.co.jp/",
+        "officialLabel": "大谷資料館公式",
+        "routeHint": "若竹の杜 若山農場から南西へ車で約10〜12分（無料大駐車場あり）",
+        "notes": "11月は無休（9:00〜17:00／最終入館16:30）。映画やMVロケ地として有名な幻想的な巨大地下空間！宇都宮市街が早く終わった場合や若山農場の直前に組み込むと、卒業ドライブの集合写真が最高に映えます。"
+      },
+      {
+        "id": "cand-06-pasar-hasuda",
+        "title": "Pasar蓮田（東北道上り・蓮田SA／帰り休憩・運転交代）",
+        "category": "transport",
+        "priority": "normal",
+        "durationMinutes": 30,
+        "status": "draft",
+        "mapQuery": "Pasar蓮田 上り",
+        "official": "https://www.driveplaza.com/sapa/1040/1040021/1/",
+        "officialLabel": "ドラぷら公式",
+        "routeHint": "東北道上り（宇都宮ICから約55分・川口JCT／外環道に入る手前最後の大型SA）",
+        "notes": "帰り（16:30宇都宮発→19:00松戸着）の後半、外環道に入る直前にある東北道最大級の最新SA。最終ドライバー交代・スタバや深谷ねぎグルメ・お土産買い足し・2台のペース合わせに最適！"
+      }
+    ]
+  }
 }
