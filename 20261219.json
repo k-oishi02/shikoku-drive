@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 2,
+  "tripId": "20261219",
+  "title": "大船・横浜 文具＆ポケモン＆夜景クルーズ 2026",
+  "subtitle": "Penno Penna・ポケセン・横浜ランチ・文具女子博・赤レンガ＆大さん橋・東京湾夜景クルーズ！",
+  "catchphrase": "12/19(土) 大船10時発→横浜駅でポケセン＆ランチ→みなとみらい→さるびあ丸で竹芝へ！",
+  "startDate": "2026-12-19",
+  "endDate": "2026-12-19",
+  "archived": false,
+  "theme": {
+    "mode": "auto",
+    "accent": "#2b59c3",
+    "atmosphere": "night"
+  },
+  "features": {
+    "nowMode": true,
+    "expenses": true,
+    "notifications": true
+  },
+  "dayLabels": {
+    "day1": "12/19 (土) 大船・横浜（文具＆ポケモン）→ さるびあ丸夜景クルーズ"
+  },
+  "daySettings": {
+    "day1": {
+      "departureTime": "10:00",
+      "note": "大船ルミネ10時集合→横浜ポケセン＆ランチ→文具女子博→赤レンガ＆大さん橋→18:10出航さるびあ丸で竹芝へ！"
+    }
+  },
+  "days": {
+    "day1": [
+      {
+        "time": "10:00 - 10:50",
+        "badge": "文具 / 買い物",
+        "title": "Penno Penna（大船ルミネウィング 6F）",
+        "desc": "有隣堂プロデュースの文具・雑貨セレクトショップでスタート！大船駅南改札正面ルミネウィング6F（土曜10:00開店）。文具女子博前の肩慣らしショッピングを楽しんで10:50頃出発！",
+        "official": "https://www.lumine.ne.jp/luminewing/",
+        "officialLabel": "ルミネウィング公式",
+        "mapQuery": "大船ルミネウィング",
+        "cardId": "day1-01-penno-penna",
+        "expenseShortcut": true,
+        "constraints": {
+          "opensAt": "10:00",
+          "closesAt": "20:00",
+          "departureBy": "10:50"
+        },
+        "routeHint": "JR大船駅 南改札出てすぐ・ルミネウィング6F（→JR東海道線または湘南新宿ライン等で横浜駅へ約15〜20分）"
+      },
+      {
+        "time": "11:10 - 11:55",
+        "badge": "ポケモン / 買い物",
+        "title": "ポケモンセンターヨコハマ（横浜スカイビル 8F）",
+        "desc": "横浜駅東口のスカイビル8F（旧マルイシティ横浜と同フロアで営業継続・10:00〜20:00）。文具女子博や赤レンガ前の混雑前にグッズチェック！※土日は入店整理券が配布される場合あり。",
+        "official": "https://www.pokemon.co.jp/shop/pokecen/yokohama/",
+        "officialLabel": "ポケセン横浜公式",
+        "mapQuery": "横浜スカイビル ポケモンセンターヨコハマ",
+        "cardId": "day1-02-pokemon-center",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 20,
+        "constraints": {
+          "opensAt": "10:00",
+          "closesAt": "20:00"
+        },
+        "routeHint": "JR横浜駅 東口地下街ポルタ経由で徒歩約3分（スカイビル8F）"
+      },
+      {
+        "time": "12:00 - 13:00",
+        "badge": "昼食 / 横浜駅",
+        "title": "横浜駅周辺ランチ（スカイビル・ポルタ・そごう等）",
+        "desc": "文具女子博前の腹ごしらえ！同じスカイビル内（10・11F・28・29Fレストラン街）なら移動ゼロで時短。横浜ポルタ・そごう横浜・ルミネ横浜にも和洋中・カフェなど選択肢豊富！※文具女子博会場内は再入場不可なので要注意。",
+        "official": "https://www.yokohama-sky.co.jp/",
+        "officialLabel": "横浜スカイビル公式",
+        "mapQuery": "横浜スカイビル",
+        "cardId": "day1-03-yokohama-lunch",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 5,
+        "routeHint": "ポケモンセンターヨコハマと同建物内（または横浜ポルタ・そごう横浜徒歩圏）→ 13:00頃みなとみらい駅へ移動"
+      },
+      {
+        "time": "13:20 - 15:20",
+        "badge": "イベント / 文具",
+        "title": "文具女子博2026（パシフィコ横浜 C・D）",
+        "desc": "日本最大級の文具の祭典（10:00〜17:00・最終入場16:30）！※要事前前売券（イープラス ¥1,290・当日券なし／再入場不可）。購入済み電子・紙チケット＆エコバッグを忘れずに！",
+        "official": "https://bungujoshi.com/",
+        "officialLabel": "文具女子博公式",
+        "mapQuery": "パシフィコ横浜 展示ホールC D",
+        "cardId": "day1-04-bungujoshi",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 20,
+        "reservation": {
+          "name": "文具女子博2026 前売入場券（イープラス）",
+          "note": "¥1,290・当日券なし・再入場不可・最終入場16:30"
+        },
+        "constraints": {
+          "opensAt": "10:00",
+          "closesAt": "17:00",
+          "lastEntryAt": "16:30"
+        },
+        "routeHint": "横浜駅→みなとみらい線「みなとみらい駅」下車（約3分）→徒歩約5分（または横浜駅東口からベイサイドブルー等）"
+      },
+      {
+        "time": "15:35 - 16:45",
+        "badge": "ポケモン / イルミ",
+        "title": "横浜赤レンガ倉庫（ポケモン イルミネーション 1025）",
+        "desc": "入場無料のポケモンエリア（11:00〜22:00・16:00点灯）！16:31日没にかけてピカチュウ等のイルミが輝く時間帯を満喫。※特別ツリー撮影の当日整理リストバンドは11:00〜配布のため状況確認。隣接クリスマスマーケット散策も◎",
+        "official": "https://www.yokohama-akarenga.jp/",
+        "officialLabel": "赤レンガ倉庫公式",
+        "mapQuery": "横浜赤レンガ倉庫",
+        "cardId": "day1-05-akarenga-pokemon",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 15,
+        "constraints": {
+          "opensAt": "11:00",
+          "closesAt": "22:00"
+        },
+        "routeHint": "パシフィコ横浜から臨港パーク〜新港エリア経由で海沿い徒歩約15分"
+      },
+      {
+        "time": "16:55 - 18:05",
+        "badge": "乗船受付 / イルミ",
+        "title": "横浜大さん橋（乗船受付＆ヨルノヨ2026）",
+        "desc": "まず大さん橋国際客船ターミナルで東海汽船の乗船手続き（16:00〜受付／18:10出航のため余裕を持って完了）！17:00〜屋上「くじらのせなか」から50施設連動イルミショー「ヨルノヨ」（毎時00分・30分）を鑑賞！",
+        "official": "https://yorunoyo.yokohama/",
+        "officialLabel": "ヨルノヨ公式",
+        "mapQuery": "横浜港大さん橋国際客船ターミナル",
+        "cardId": "day1-06-osanbashi-yorunoyo",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 10,
+        "constraints": {
+          "opensAt": "16:00",
+          "departureBy": "18:10"
+        },
+        "routeHint": "赤レンガ倉庫から象の鼻パーク沿いを歩いて約10分"
+      },
+      {
+        "time": "18:10 - 19:45",
+        "badge": "クルーズ / さるびあ丸",
+        "title": "東海汽船 東京湾夜景クルーズ（大さん橋→竹芝）",
+        "desc": "大型客船「さるびあ丸」で大さん橋18:10出航→竹芝桟橋19:45着（大人¥1,500・要事前予約）！ベイブリッジ真下通過・羽田空港・レインボーブリッジの夜景を満喫。※客室利用不可／6Fレストラン19:00迄／飲食持込可・電子レンジなし／海上極寒のため万全の防寒を！",
+        "official": "https://www.tokaikisen.co.jp/",
+        "officialLabel": "東海汽船公式",
+        "mapQuery": "竹芝客船ターミナル",
+        "cardId": "day1-07-tokyo-bay-cruise",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 5,
+        "timeLocked": true,
+        "reservation": {
+          "name": "東海汽船 東京湾夜景クルーズ（さるびあ丸）",
+          "note": "横浜大さん橋18:10発→竹芝19:45着・大人¥1,500・要事前予約（客室利用不可／防寒必須）"
+        },
+        "constraints": {
+          "opensAt": "18:10",
+          "closesAt": "19:45"
+        },
+        "routeHint": "横浜港大さん橋 18:10出航 → 東京湾ベイブリッジ・お台場経由 → 竹芝桟橋 19:45入港"
+      },
+      {
+        "time": "20:00 - 21:30",
+        "badge": "夕食 / 竹芝",
+        "title": "アトレ竹芝・浜松町エリアでディナー",
+        "desc": "竹芝桟橋下船後すぐのアトレ竹芝などで温かい夜ごはん！シアター棟2F「ブラウアターフェル」（〜23:00 / L.O.22:00）や「パッパガッロ」（〜22:00）など、クルーズ余韻を楽しみつつゆっくり振り返り！",
+        "official": "https://www.atre-takeshiba.jp/",
+        "officialLabel": "アトレ竹芝公式",
+        "mapQuery": "アトレ竹芝",
+        "cardId": "day1-08-takeshiba-dinner",
+        "expenseShortcut": true,
+        "travelMinutesFromPrevious": 15,
+        "routeHint": "竹芝客船ターミナルからウォーターズ竹芝（アトレ竹芝）へ徒歩約5〜10分（帰路はゆりかもめ竹芝駅・JR浜松町駅利用）"
+      }
+    ]
+  },
+  "weatherLocations": {
+    "yokohama": {
+      "label": "横浜",
+      "lat": 35.4537,
+      "lon": 139.6426,
+      "tripDate": "2026-12-19",
+      "link": "https://weathernews.jp/onebox/tenki/kanagawa/14100/"
+    },
+    "tokyo": {
+      "label": "竹芝",
+      "lat": 35.6545,
+      "lon": 139.7616,
+      "tripDate": "2026-12-19",
+      "link": "https://weathernews.jp/onebox/tenki/tokyo/13103/"
+    }
+  },
+  "checklist": [
+    {
+      "category": "TICKETS",
+      "items": [
+        { "name": "文具女子博2026 前売入場券（イープラス・当日券なし）" },
+        { "name": "東海汽船 東京湾夜景クルーズ 乗船予約（さるびあ丸）" },
+        { "name": "交通系ICカード（モバイルSuica / PASMO チャージ確認）" },
+        { "name": "ポケモンセンター整理券・赤レンガ関連画面確認" }
+      ]
+    },
+    {
+      "category": "TRAVEL",
+      "items": [
+        { "name": "超防寒装備（ダウン・マフラー・手袋・ニット帽・貼るカイロ※海上クルーズ極寒対策）" },
+        { "name": "エコバッグ・A4クリアファイル（文具女子博・ポケセン戦利品用）" },
+        { "name": "モバイルバッテリー（電子チケット・撮影・ナビ用）" },
+        { "name": "船内持ち込み用の温かい飲み物・軽食（6Fレストランは19:00迄／電子レンジなし）" }
+      ]
+    }
+  ],
+  "planning": {
+    "schemaVersion": 3,
+    "notes": "大船（Penno Penna）→横浜（ポケセン・ランチ）→みなとみらい（文具女子博・赤レンガ・大さん橋）→東京湾夜景クルーズ→竹芝ルートの立ち寄り候補・代替スポット一覧です。",
+    "candidates": [
+      {
+        "id": "cand-01-hammerhead",
+        "title": "横浜ハンマーヘッド（クルミッ子ファクトリー・カフェ）",
+        "category": "gourmet",
+        "priority": "normal",
+        "durationMinutes": 30,
+        "status": "draft",
+        "mapQuery": "横浜ハンマーヘッド",
+        "official": "https://www.hammerhead.co.jp/",
+        "officialLabel": "ハンマーヘッド公式",
+        "routeHint": "パシフィコ横浜から横浜赤レンガ倉庫へ歩く海沿いルート上（徒歩約8分）",
+        "notes": "文具女子博から赤レンガ倉庫へ向かう海沿いの途中にある海上ターミナル商業施設。紅谷「クルミッ子ファクトリー」のカフェ休憩や、冬の海景色を眺めながら一息つきたいときに最適。"
+      },
+      {
+        "id": "cand-02-xmas-market-main",
+        "title": "クリスマスマーケット本会場（横浜赤レンガ倉庫）",
+        "category": "sightseeing",
+        "priority": "high",
+        "durationMinutes": 45,
+        "status": "draft",
+        "mapQuery": "横浜赤レンガ倉庫 クリスマスマーケット",
+        "official": "https://www.yokohama-akarenga.jp/christmas/",
+        "officialLabel": "赤レンガXmas公式",
+        "routeHint": "ポケモン イルミネーション 1025 エリア（無料）のすぐ隣",
+        "notes": "本会場のメインエリアは有料（通常入場券500円〜・事前購入推奨）。グリューワインやドイツフードを楽しみたい場合や、時間に余裕があればポケモンエリアとあわせて立ち寄り検討。"
+      },
+      {
+        "id": "cand-03-christmas-gate",
+        "title": "ヨルノヨ × Christmas Gate 2026（新港中央広場）",
+        "category": "sightseeing",
+        "priority": "normal",
+        "durationMinutes": 20,
+        "status": "draft",
+        "mapQuery": "新港中央広場 横浜",
+        "official": "https://yorunoyo.yokohama/",
+        "officialLabel": "ヨルノヨ公式",
+        "routeHint": "パシフィコ横浜・赤レンガ倉庫・大さん橋のトライアングル中心付近",
+        "notes": "赤レンガ倉庫と大さん橋の移動ついでに通り抜けやすい新港中央広場のクリスマス演出。16:30〜17:00頃の夕暮れ〜点灯時間帯に通ると雰囲気抜群。"
+      },
+      {
+        "id": "cand-04-itoya-motomachi",
+        "title": "伊東屋 横浜元町店",
+        "category": "other",
+        "priority": "normal",
+        "durationMinutes": 35,
+        "status": "draft",
+        "mapQuery": "伊東屋 横浜元町",
+        "official": "https://www.ito-ya.co.jp/",
+        "officialLabel": "伊東屋公式",
+        "routeHint": "大さん橋から元町・中華街駅方面へ徒歩約12〜15分（みなとみらい線沿い）",
+        "notes": "Penno Penna・文具女子博に続くさらなる文具巡り候補！横浜元町らしい落ち着いた雰囲気でオリジナル文具や筆記具を見られる。もし当日の進行が大幅に前倒しになった場合の追加枠として。"
+      },
+      {
+        "id": "cand-05-chinatown-takeout",
+        "title": "横浜中華街（さるびあ丸船内持ち込みテイクアウト調達）",
+        "category": "gourmet",
+        "priority": "normal",
+        "durationMinutes": 25,
+        "status": "draft",
+        "mapQuery": "横浜中華街",
+        "official": "https://www.chinatown.or.jp/",
+        "officialLabel": "横浜中華街公式",
+        "routeHint": "大さん橋国際客船ターミナルから西へ徒歩約10〜12分",
+        "notes": "さるびあ丸の6Fレストランは19:00終了（＆電子レンジなし）のため、乗船前17時頃に中華街で肉まんや点心・温かいお茶を買って船内へ持ち込むプランも楽しい！"
+      },
+      {
+        "id": "cand-06-brauertafel",
+        "title": "ブラウアターフェル（アトレ竹芝 シアター棟2F）",
+        "category": "gourmet",
+        "priority": "high",
+        "durationMinutes": 90,
+        "status": "draft",
+        "mapQuery": "ブラウアターフェル アトレ竹芝",
+        "official": "https://www.atre-takeshiba.jp/",
+        "officialLabel": "アトレ竹芝公式",
+        "routeHint": "竹芝桟橋下船後すぐ・ウォーターズ竹芝（アトレ竹芝）シアター棟2F",
+        "notes": "19:45に竹芝桟橋へ到着した後も営業（〜23:00 / L.O.22:00）している夜景×クラフトビール＆肉料理の注目ディナー候補。同フロア付近のイタリアン「パッパガッロ」（〜22:00）も代替候補。"
+      }
+    ]
+  }
+}
